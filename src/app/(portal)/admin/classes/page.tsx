@@ -432,7 +432,7 @@ export default function AdminClassesPage() {
                   <div className="mt-3 rounded-xl border border-slate-200 p-3">
                     <ClassEditPanel
                       cls={c}
-                      patchUrl={`/api/admin/classes/${c.id}`}
+                      isAdmin
                       teachers={teacherOptions}
                       students={studentOptions}
                       onSaved={() => {

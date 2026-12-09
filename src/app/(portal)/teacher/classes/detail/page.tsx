@@ -160,12 +160,6 @@ function TeacherClassDetailInner() {
   }
 
   const { classRow, student, attendance, progress, notes, pollResults, isAdmin } = data;
-  // ClassEditPanel still patches via its patchUrl prop (component-owned —
-  // see session log); the URL is kept so the component keeps working once
-  // it is converted.
-  const patchUrl = isAdmin
-    ? `/api/admin/classes/${classRow.id}`
-    : `/api/teacher/classes/${classRow.id}`;
 
   return (
     <div>
@@ -196,7 +190,7 @@ function TeacherClassDetailInner() {
       <Card>
         <h2 className="font-bold text-slate-900">Class settings</h2>
         <div className="mt-3">
-          <ClassEditPanel cls={classRow} patchUrl={patchUrl} />
+          <ClassEditPanel cls={classRow} isAdmin={isAdmin} />
         </div>
       </Card>
 

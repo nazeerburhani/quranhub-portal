@@ -2,10 +2,8 @@
 // page by the teacher (own classes) and the admin. The PATCH is done
 // directly against Supabase (the old /api/teacher/classes/[id] and
 // /api/admin/classes/[id] routes are gone in the static build) —
-// `patchUrl` is kept as a prop only so pages do not have to change
-// their call sites, and only its "/admin/" segment is read, to tell
-// the admin path (reassignment allowed) from the teacher path.
-// Teacher path: teacher_id / student_id can never change here.
+// `isAdmin` tells the admin path (reassignment allowed) from the teacher
+// path. Teacher path: teacher_id / student_id can never change here.
 // Switching a class to Google Meet needs a stored link: creating a new
 // Meet link needs the Google Calendar secret, which does not exist in
 // a static build (see lib/meet.ts) — the panel refuses the switch
@@ -28,13 +26,14 @@ const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", 
 
 export default function ClassEditPanel({
   cls,
-  patchUrl,
+  isAdmin,
   onSaved,
   teachers,
   students,
 }: {
   cls: ClassSession;
-  patchUrl: string;
+  /** Admin path (reassignment allowed) vs teacher path (own classes only). */
+  isAdmin: boolean;
   /** Called after a successful save — lets a client page reload its list. */
   onSaved?: () => void;
   /** Admin only: when provided, the panel also lets the admin move the
@@ -69,7 +68,7 @@ export default function ClassEditPanel({
     try {
       // The old PATCH /api/{admin,teacher}/classes/[id] logic, run
       // directly against Supabase under the signed-in user's RLS.
-      const isAdminPath = patchUrl.includes("/admin/");
+      const isAdminPath = isAdmin;
       const user = await getSessionUserBrowser();
       if (!user) throw new Error("Not signed in.");
       if (isAdminPath && user.role !== "admin") {
