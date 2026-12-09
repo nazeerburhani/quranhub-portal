@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: #065f46;
+  --gold: #d4a017;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-emerald-50/50 text-slate-900 antialiased;
+}
+
+/* tldraw needs a full-height container inside the classroom */
+.tldraw__editor {
+  height: 100%;
+}

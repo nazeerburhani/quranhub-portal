@@ -1,0 +1,35 @@
+{
+  "dependencies": {
+    "@mediapipe/selfie_segmentation": "0.1.1675465747",
+    "@react-pdf/renderer": "^3.4.4",
+    "@supabase/ssr": "^0.5.2",
+    "@supabase/supabase-js": "^2.45.4",
+    "@tldraw/tldraw": "^2.4.0",
+    "next": "14.2.18",
+    "nodemailer": "^6.9.14",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "description": "QuranHub Student & Teacher Portal — admin, teacher and parent dashboards, live classroom (Daily.co + tldraw), monthly progress reports (v4 format). Free tiers only.",
+  "devDependencies": {
+    "@types/node": "^20.14.12",
+    "@types/nodemailer": "^6.4.15",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.40",
+    "tailwindcss": "^3.4.10",
+    "typescript": "^5.5.4"
+  },
+  "name": "quranhub-portal",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "lint": "next lint",
+    "postinstall": "node scripts/copy-mediapipe.mjs",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "version": "1.0.0"
+}

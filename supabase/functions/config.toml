@@ -1,0 +1,26 @@
+# Supabase Edge Functions — QuranHub Portal (static export, Option A)
+#
+# The portal runs as a static export on GitHub Pages (no server), so the
+# Auth Admin operations that used to live in Next.js API routes now live
+# here. The service-role key is an Edge Function SECRET — it never
+# appears in the browser bundle. Every function verifies the caller is
+# a signed-in admin before doing anything (see _shared/auth.ts).
+#
+# verify_jwt = true (the default) means Supabase's gateway checks the
+# caller's Bearer access token before the function runs; the function
+# then checks the caller's profiles.role = "admin" itself.
+
+[functions.admin-create-user]
+verify_jwt = true
+
+[functions.admin-manage-user]
+verify_jwt = true
+
+[functions.admin-list-users]
+verify_jwt = true
+
+[functions.admin-get-user]
+verify_jwt = true
+
+[functions.forgot-password-link]
+verify_jwt = true
